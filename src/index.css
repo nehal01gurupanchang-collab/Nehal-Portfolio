@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --space-navy: #040714;
+  --neon-blue: #00a4ef;
+  --neon-purple: #a855f7;
+  --fluent-red: #f25022;
+  --fluent-green: #7fba00;
+  --fluent-yellow: #ffb900;
+}
+
+@layer base {
+  html {
+    background-color: var(--space-navy);
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--space-navy);
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-acrylic {
+    background: linear-gradient(
+      145deg,
+      rgba(15, 22, 52, 0.78) 0%,
+      rgba(7, 11, 29, 0.9) 100%
+    );
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 14px 36px rgba(2, 5, 18, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  @media (min-width: 768px) {
+    .glass-acrylic {
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
+  }
+
+  .glass-acrylic-hover {
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .glass-acrylic-hover:hover {
+    border-color: rgba(168, 85, 247, 0.42);
+    box-shadow:
+      0 24px 60px rgba(2, 5, 18, 0.76),
+      0 0 28px rgba(0, 164, 239, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+@keyframes floatOrbA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5vw, 4vh, 0) scale(1.08);
+  }
+}
+
+@keyframes floatOrbB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, -5vh, 0) scale(1.1);
+  }
+}
+
+@keyframes tileDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(6deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes metroTrainGlide {
+  0% {
+    transform: translateX(-34%);
+  }
+  100% {
+    transform: translateX(134%);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-orb-a {
+  animation: floatOrbA 22s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: floatOrbB 26s ease-in-out infinite;
+}
+
+.animate-tile-drift {
+  animation: tileDrift 12s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 5s ease-in-out infinite;
+}
+
+.animate-metro-train {
+  animation: metroTrainGlide 14s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-tile-drift,
+  .animate-star-twinkle,
+  .animate-metro-train,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}
